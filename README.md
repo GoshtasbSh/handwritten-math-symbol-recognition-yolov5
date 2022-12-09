@@ -86,24 +86,25 @@ The requred libraries can be install by using the upper code and running (pip in
 
 ### Installation
 
-For running this model and project, we have two ipynb files (Train_MahsaAmini.ipynb, Test_MahsaAmini.ipynb). For training the model you can use the Train file and the final function is the classification_train for classification task and Object_detection_train for the training the object detection model. As we trained the model, you can use the pretrained model and run it in the Test file. We created two test function, one of them used for the easy test and print predicted labels for the inputs and accuracy. Then, the hard test function, can count the unique characters in each image and show the confidence of each character. Besides the print the unique labels class and names.
-
-Training steps:
-1- run the Train_MahsaAmini.ipynb
-2- run every cell by cell
-3- classification_train is a main function and all the previous function included in this function.
-    3-1- you cna change the image size, epochs, batch size in the last line of this function.
-    NOTE1: you should modify the MahsaAmini.yaml file and add the directory of train data to the first three lines of this file.
-            after that you should add the yaml file to the directory:  yolov5_old/data
-    NOTE2: you should change the third line of classification_train function to the yolov5_old directory created for you
- 4- object_detection_train is the final function for the purpose of object detection (related to the extra ccredit)
-     NOTE1: you should modify the third line and insert your directory of yolov5_old
-
-Test Step:
-1- run the Test_MahsaAmini.ipynb
-2- run cell by cell
-3- after running the test function you should import the input data, labels, and the trained weights from the training step
-   NOTE1: 
+For running this model and project, we have two ipynb files (Train_MahsaAmini.ipynb, Test_MahsaAmini.ipynb). For training the model you can use the Train file and the final function is the classification_train for classification task and Object_detection_train for the training the object detection model. As we trained the model, you can use the pretrained model and run it in the Test file. We created two test function, one of them used for the easy test and print predicted labels for the inputs and accuracy. Then, the hard test function, can count the unique characters in each image and show the confidence of each character. Besides the print the unique labels class and names.<br />
+<br />
+Training steps:<br />
+1- run the Train_MahsaAmini.ipynb<br />
+2- run every cell by cell<br />
+3- classification_train is a main function and all the previous function included in this function.<br />
+    3-1- you cna change the image size, epochs, batch size in the last line of this function.<br />
+    NOTE1: you should modify the MahsaAmini.yaml file and add the directory of train data to the first three lines of this file.<br />
+            after that you should add the yaml file to the directory:  yolov5_old/data<br />
+    NOTE2: you should change the third line of classification_train function to the yolov5_old directory created for you<br />
+ 4- object_detection_train is the final function for the purpose of object detection (related to the extra ccredit)<br />
+     NOTE1: you should modify the third line and insert your directory of yolov5_old<br />
+<br />
+Test Step:<br />
+1- run the Test_MahsaAmini.ipynb<br />
+2- run cell by cell<br />
+3- after running the test function you should import the input data, labels, and the trained weights from the training step<br />
+   NOTE1: you can import the model weights (object_detection_300epochs.pt) which has been attached to this repository<br />
+   NOTE: check the directory<br />
 
 
 
@@ -112,8 +113,8 @@ Test Step:
 
 Sanaz Motamedi 
 <br>
-Goshtasb Shahriari Mehr
-
+Goshtasb Shahriari Mehr<br />
+For any question or porblem in running the code contact us: g.shahriarimehr@ufl.edu
 
 
 
