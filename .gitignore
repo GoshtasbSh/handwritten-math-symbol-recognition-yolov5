@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+yolov5/
+yolov5_old/
+*.npy
+runs/

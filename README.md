@@ -1,122 +1,84 @@
-# Final Project
+# Handwritten Math Symbol Recognition with YOLOv5
 
-This is a **group assignment**.
+A computer-vision system that recognizes ten handwritten mathematical symbols using YOLOv5 — implemented as both an image-classification model and a multi-object detection model so the pipeline can either label a single symbol or count and locate every symbol that appears in a more complex image.
 
-## Code Implementation & Technical Report
+The supported classes are:
 
-The final deliverables include a 4-page IEEE-format report, code implementation and a detailed GitHub readme file.
+`x`, `square root`, `plus`, `minus`, `equal`, `percent`, `partial`, `product`, `pi`, `summation`
 
-The final project is due Tuesday, December 6 @ 11:59 PM. Find the complete [rubric](https://ufl.instructure.com/courses/455013/assignments/5244219) in the Canvas assignment.
+## Highlights
 
-## Training Data
+- Two complementary models trained on the same hand-collected dataset
+  - **Classification** model — single-symbol prediction
+  - **Object-detection** model — locates and labels every symbol present in an image, with per-symbol confidence
+- Trained on a UF HiPerGator GPU node (300 epochs for detection)
+- Confusion matrix and per-class metrics produced for both models
+- Two ready-to-use evaluation paths: an "easy test" that prints predicted labels and accuracy, and a "hard test" that counts unique symbols per image with confidence scores
 
-The training data set is the same for every team in this course.
+## Results
 
-You can download the training data from the Canvas page:
+Detection model after 300 epochs:
 
-* ["data_train.npy"](https://ufl.instructure.com/files/72247539/download?download_frd=1)
-* ["t_train.npy"](https://ufl.instructure.com/files/72245951/download?download_frd=1)
+<img src="confusion_matrix_object_detection_300epochs.png" alt="Confusion matrix" width="400">
 
-## Edit this READ-ME
+A full quantitative write-up is in [`Report-Final.pdf`](Report-Final.pdf).
 
-<!-- TABLE OF CONTENTS -->
-<details open="open">
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#dependencies">Dependencies</a></li>
-        <li><a href="#installation">Installation</a></li>
-        <li><a href="#authors">Authors</a></li>
-      </ul>
-    
-    
-  </ol>
-</details>
+## Repository Layout
 
+```
+.
+├── Train.ipynb                # End-to-end training pipeline (classification + detection)
+├── Test.ipynb                 # Inference and evaluation on new data
+├── data.yaml                  # YOLOv5 dataset configuration (10 classes)
+├── Classification_yolo.pt     # Trained classification weights
+├── object_detection_300epochs.pt  # Trained detection weights (300 epochs)
+├── yolov5s-cls.pt             # YOLOv5 base classification checkpoint
+├── confusion_matrix_object_detection_300epochs.png
+└── Report-Final.pdf           # Technical write-up
+```
 
-
-<!-- ABOUT THE PROJECT -->
-## About The Project
-
-We developed a machine learning system to classify mathematical symbols. In this project, we used Yolov5 to classify and object detection on the provided training dataset, train the model and evaluate its performances. For this project we used HiPerGator for computation. 
-
-[YOLOv5 github url](https://github.com/ultralytics/yolov5)
-
-Here is the confusion matrix:
-
-<img src="confusion_matrix_object_detection_300epochs.png" alt="Logo" width="300" height="300">
-
-<!-- GETTING STARTED -->
 ## Getting Started
 
-For using this repository, we attach cloning the github url code in the train.ipynb and only by runnig the Train_MahsaAmini.ipynb you could clone yolov5 in your local directory. Moreover, you could clone it by the following code.
-* YOLOv5
-  ```sh
-  git clone https://github.com/ultralytics/yolov5  # clone
-  cd yolov5
-  pip install -r requirements.txt  # install
-  ```
+### 1. Clone YOLOv5
 
-### Dependencies
+```bash
+git clone https://github.com/ultralytics/yolov5
+cd yolov5
+pip install -r requirements.txt
+cd ..
+```
 
-The requred libraries can be install by using the upper code and running (pip install -r requirements.txt  # install). Besides that, we used the following libraries for this project.
+### 2. Additional dependencies
 
+```bash
+pip install opencv-python numpy matplotlib pillow
+```
 
-* OpenCV 4.5.2
-  ```sh
-  conda install -c conda-forge opencv
-  ```
- * Shutill
-  ```sh
-  pip install shutil
-  ```
-  * YOLOv5
-  ```sh
-  pip install yolov5
-  ```
-  
+### 3. Training
 
-### Installation
+Open `Train.ipynb` and run cell-by-cell.
 
-For running this model and project, we have two ipynb files (Train_MahsaAmini.ipynb, Test_MahsaAmini.ipynb). For training the model you can use the Train file and the final function is the classification_train for classification task and Object_detection_train for the training the object detection model. As we trained the model, you can use the pretrained model and run it in the Test file. We created two test function, one of them used for the easy test and print predicted labels for the inputs and accuracy. Then, the hard test function, can count the unique characters in each image and show the confidence of each character. Besides the print the unique labels class and names.<br />
-<br />
-Training steps:<br />
-1- run the Train_MahsaAmini.ipynb<br />
-2- run every cell by cell<br />
-3- classification_train is a main function and all the previous function included in this function.<br />
-    3-1- you cna change the image size, epochs, batch size in the last line of this function.<br />
-    NOTE1: you should modify the MahsaAmini.yaml file and add the directory of train data to the first three lines of this file.<br />
-            after that you should add the yaml file to the directory:  yolov5_old/data<br />
-    NOTE2: you should change the third line of classification_train function to the yolov5_old directory created for you<br />
- 4- object_detection_train is the final function for the purpose of object detection (related to the extra ccredit)<br />
-     NOTE1: you should modify the third line and insert your directory of yolov5_old<br />
-<br />
-Test Step:<br />
-1- run the Test_MahsaAmini.ipynb<br />
-2- run cell by cell<br />
-3- after running the test function you should import the input data, labels, and the trained weights from the training step<br />
-   NOTE1: you can import the model weights (object_detection_300epochs.pt) which has been attached to this repository<br />
-   NOTE: check the directory<br />
+- `classification_train(...)` — fine-tunes YOLOv5-cls on the symbol dataset (image size, epoch count, and batch size are configurable in the last cell)
+- `object_detection_train(...)` — trains the detection model
 
+Before running, edit `data.yaml` to point to your local train/test image directories, and place it inside `yolov5/data/`.
 
+### 4. Inference
 
-<!-- Authors -->
+Open `Test.ipynb`:
+
+- The **easy test** function takes a folder of images and prints predictions plus overall accuracy.
+- The **hard test** function counts each unique symbol per image and prints the confidence for every detected instance.
+
+The provided weights (`Classification_yolo.pt`, `object_detection_300epochs.pt`) can be loaded directly without retraining.
+
 ## Authors
 
-Sanaz Motamedi 
-<br>
-Goshtasb Shahriari Mehr<br />
-For any question or porblem in running the code contact us: g.shahriarimehr@ufl.edu
+- Goshtasb Shahriari Mehr
+- Sanaz Motamedi
 
+> ⚠️ **Academic-integrity notice:** This repository is published solely as a portfolio sample of my own past work. **Do not copy, fork-for-submission, or otherwise reuse any portion of this code, notebooks, or report as your own academic work in any course.** Doing so is plagiarism and an academic-integrity violation that will be detected and penalized — including potential course failure or expulsion. If you found this repository while searching for an assignment solution, please close the page and write your own.
 
+## License
 
-
-
+MIT
